@@ -1,0 +1,143 @@
+#!/usr/bin/env python
+
+from workout_tracker import (
+    Exercise,
+    LowerBodyExercise,
+    UpperBodyExercise,
+    Workout,
+    WorkoutLog,
+)
+
+def input_int(prompt: str, default = None):
+    """безопасный ввод целого положительного числа с поддержкой значения по умолчанию"""
+    while True:
+        raw = input(prompt).strip()
+        if not raw and default is not None:
+            return default
+        if raw.isdigit() and int(raw) > 0:
+            return int(raw)
+        print("Ошибка: введите целое положительное число.")
+
+def input_float(prompt: str, default: float = 0.0) -> float:
+    """безопасный ввод дробного неотрицательного числа (для веса)"""
+    while True:
+        raw = input(prompt).strip().replace(",", ".")
+        if not raw:
+            return default
+        try:
+            value = float(raw)
+            if value >= 0:
+                return value
+            print("Ошибка: число не может быть отрицательным.")
+        except ValueError:
+            print("Ошибка: введите число (например, 40 или 42.5).")
+
+
+
+
+def create_workout_dialog(log: WorkoutLog):
+    """сценврий диалога с пользователем через консоль"""
+    print("\n--- Новая тренировка ---")
+    date_input = input("Дата (ГГГГ-ММ-ДД) или Enter для сегодняшней: ").strip()
+
+    try:
+        workout = Workout(workout_date=date_input if date_input else None)
+    except ValueError as err:
+        print(f"Ошибка: {err}")
+        return
+
+    while True:
+        print("\nДобавление упражнения:")
+        print("  1. Низ")
+        print("  2. Верх")
+        print("  3. Общее")
+        ex_choice = input("Выберите тип (1/2/3): ").strip()
+
+        if ex_choice not in ("1", "2", "3"):
+            print("Неверный выбор, введите 1, 2 или 3.")
+            continue
+
+        name = ""
+        while not name:
+            name = input("Название упражнения: \n").strip()
+            if not name:
+                print("Название не может быть пустым.")
+
+        duration = input_int("Длительность в минутах (например, 15): ")
+        sets = input_int("Количество подходов (Enter = 3): ", default=3)
+        reps = input_int("Количество повторений (Enter = 12): ", default=12)
+        weight = input_float("Рабочий вес в кг (Enter = 0): ", default=0.0)
+
+        try:
+            if ex_choice == "1":
+                muscle = input("Целевая мышца (Enter = Ягодицы/Ноги): \n").strip() or "Ягодицы/Ноги"
+                exercise = LowerBodyExercise(name, duration, sets, reps, weight, muscle)
+            elif ex_choice == "2":
+                muscle = input("Целевая мышца (Enter = Спина/Руки/Плечи): \n").strip() or "Спина/Руки/Плечи"
+                exercise = UpperBodyExercise(name, duration, sets, reps, weight, muscle)
+            else:
+                exercise = Exercise(name, duration, "Общее", sets, reps, weight)
+
+            workout.add_exercise(exercise)
+            print(f"Добавлено: {exercise}")
+        except ValueError as err:
+            print(f"Ошибка при создании упражнения: {err}")
+
+        more = input("\nДобавить еще одно упражнение в эту тренировку? (д/н): ").strip().lower()
+        if more not in ("д", "y", "да", "yes"):
+            break
+
+    if workout.exercises:
+        log.add_workout(workout)
+        print("\nТренировка успешно сохранена в журнал!")
+        print(workout)
+    else:
+        print("\nТренировка пустая и не была сохранена.")
+
+
+
+
+
+def main():
+    """Главный цикл интерактивного меню"""
+    log = WorkoutLog()
+
+    while True:
+        print("\n===============================")
+        print("      ТРЕКЕР ТРЕНИРОВОК")
+        print("===============================")
+        print("1. Записать новую тренировку")
+        print("2. Посмотреть статистику за месяц")
+        print("3. Посмотреть прогресс по упражнению")
+        print("4. Показать историю тренировок")
+        print("0. Выход")
+
+        choice = input("\nВыберите действие: ").strip()
+
+        if choice == "1":
+            create_workout_dialog(log)
+        elif choice == "2":
+            month = input("Введите месяц (ГГГГ-ММ) или нажмите Enter для текущего: \n").strip()
+            print("\n" + log.get_statistics(month if month else None))
+        elif choice == "3":
+            ex_name = input("Введите название упражнения: \n").strip()
+            if ex_name:
+                print("\n" + log.get_exercise_progress(ex_name))
+            else:
+                print("Название упражнения не введено.")
+        elif choice == "4":
+            if not log.workouts:
+                print("\nИстория тренировок пока пуста.")
+            else:
+                print("\n=== Все записанные тренировки ===")
+                for workout in log.workouts:
+                    print("\n" + str(workout))
+        elif choice == "0":
+            print("До встречи на следующей тренировке!")
+            break
+        else:
+            print("Неизвестная команда. Введите цифру от 0 до 4.")
+
+if __name__ == "__main__":
+    main()
+
