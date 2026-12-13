@@ -3,13 +3,13 @@
 Пакет workout_tracker для учета тренировок по сплиту Низ/Верх и отслеживания прогресса.
 """
 
-from workout_tracker.exercise import (
+from .exercise import (
     Exercise,
     LowerBodyExercise,
     UpperBodyExercise,
 )
-from workout_tracker.workout import Workout
-from workout_tracker.log import WorkoutLog
+from .workout import Workout
+from .log import WorkoutLog
 
 __version__ = "0.1.0"
 

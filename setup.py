@@ -5,7 +5,7 @@ with open("README.md", "r", encoding="utf-8") as fh:
 
 setup(
     name="workout_tracker",
-    version="0.1.0",
+    version="0.0.1",
     author="Берещук Дарья",
     author_email=" ",
     description="Пакет для учета тренировок и отслеживания прогресса",

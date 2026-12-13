@@ -185,6 +185,8 @@ class UpperBodyExercise(Exercise):
         return f"{super().__str__()} , мышца: {self._target_muscle}"
 
 
+if __name__ == "__main__":
+    pass
 
 
 

@@ -1,12 +1,6 @@
 #!/usr/bin/env python
 
-from workout_tracker import (
-    Exercise,
-    LowerBodyExercise,
-    UpperBodyExercise,
-    Workout,
-    WorkoutLog,
-)
+import workout_tracker
 
 def input_int(prompt: str, default = None):
     """безопасный ввод целого положительного числа с поддержкой значения по умолчанию"""
@@ -35,13 +29,13 @@ def input_float(prompt: str, default: float = 0.0) -> float:
 
 
 
-def create_workout_dialog(log: WorkoutLog):
+def create_workout_dialog(log: workout_tracker.WorkoutLog):
     """сценврий диалога с пользователем через консоль"""
     print("\n--- Новая тренировка ---")
     date_input = input("Дата (ГГГГ-ММ-ДД) или Enter для сегодняшней: ").strip()
 
     try:
-        workout = Workout(workout_date=date_input if date_input else None)
+        workout = workout_tracker.Workout(workout_date=date_input if date_input else None)
     except ValueError as err:
         print(f"Ошибка: {err}")
         return
@@ -71,12 +65,12 @@ def create_workout_dialog(log: WorkoutLog):
         try:
             if ex_choice == "1":
                 muscle = input("Целевая мышца (Enter = Ягодицы/Ноги): \n").strip() or "Ягодицы/Ноги"
-                exercise = LowerBodyExercise(name, duration, sets, reps, weight, muscle)
+                exercise = workout_tracker.LowerBodyExercise(name, duration, sets, reps, weight, muscle)
             elif ex_choice == "2":
                 muscle = input("Целевая мышца (Enter = Спина/Руки/Плечи): \n").strip() or "Спина/Руки/Плечи"
-                exercise = UpperBodyExercise(name, duration, sets, reps, weight, muscle)
+                exercise = workout_tracker.UpperBodyExercise(name, duration, sets, reps, weight, muscle)
             else:
-                exercise = Exercise(name, duration, "Общее", sets, reps, weight)
+                exercise = workout_tracker.Exercise(name, duration, "Общее", sets, reps, weight)
 
             workout.add_exercise(exercise)
             print(f"Добавлено: {exercise}")
@@ -100,7 +94,7 @@ def create_workout_dialog(log: WorkoutLog):
 
 def main():
     """Главный цикл интерактивного меню"""
-    log = WorkoutLog()
+    log = workout_tracker.WorkoutLog()
 
     while True:
         print("\n===============================")

@@ -8,7 +8,7 @@
 import json
 import os
 from datetime import date
-from workout_tracker.workout import Workout
+from .workout import Workout
 
 DEFAULT_LOG_PATH = os.path.expanduser("~/.workout_tracker.json")
 
@@ -161,6 +161,8 @@ class WorkoutLog:
         return "\n".join(lines)
 
 
+if __name__ == "__main__":
+    pass
 
 
 

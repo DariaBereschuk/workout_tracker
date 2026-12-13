@@ -6,7 +6,7 @@
 """
 
 from datetime import date, datetime
-from workout_tracker.exercise import Exercise
+from .exercise import Exercise
 
 class Workout:
     """Класс тренировки: дата проведения и набор выполненных упражнений."""
@@ -90,3 +90,9 @@ class Workout:
         for idx, ex in enumerate(self._exercises, start=1):
             lines.append(f"  {idx}. {ex}")
         return "\n".join(lines)
+
+
+if __name__ == "__main__":
+    pass
+
+
